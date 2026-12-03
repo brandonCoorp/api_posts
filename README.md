@@ -49,19 +49,19 @@ La API queda disponible en `http://localhost:3000/api-posts` de forma predetermi
 
 | Metodo | Ruta | Descripcion | Respuesta |
 | --- | --- | --- | --- |
-| `POST` | `/api-posts/post` | Crea un post | El post creado |
-| `GET` | `/api-posts/post` | Lista todos los posts | `{ "posts": [...] }` |
-| `DELETE` | `/api-posts/post/:id` | Elimina un post por UUID | El post eliminado |
+| `POST` | `/api-posts/posts` | Crea un post | El post creado |
+| `GET` | `/api-posts/posts` | Lista todos los posts | `{ "posts": [...] }` |
+| `DELETE` | `/api-posts/posts/:id` | Elimina un post por UUID | El post eliminado |
 
 ### Crear un post
 
 ```http
-POST /api-posts/post
-Content-Type: application/json
+POST /api-posts/posts
+description-Type: application/json
 
 {
-  "title": "Mi primer post",
-  "content": "Contenido del post"
+  "name": "Mi primer post",
+  "description": "Contenido del post"
 }
 ```
 
@@ -70,8 +70,8 @@ Respuesta `201`:
 ```json
 {
   "id": "019b7c1e-...",
-  "title": "Mi primer post",
-  "content": "Contenido del post",
+  "name": "Mi primer post",
+  "description": "Contenido del post",
   "created_at": "2026-12-03T10:00:00.000Z",
   "updated_at": "2026-12-03T10:00:00.000Z"
 }
@@ -80,7 +80,7 @@ Respuesta `201`:
 ### Listar posts
 
 ```http
-GET /api-posts/post
+GET /api-posts/posts
 ```
 
 Respuesta `200`:
@@ -90,8 +90,8 @@ Respuesta `200`:
   "posts": [
     {
       "id": "019b7c1e-...",
-      "title": "Mi primer post",
-      "content": "Contenido del post",
+      "name": "Mi primer post",
+      "description": "Contenido del post",
       "created_at": "2026-12-03T10:00:00.000Z",
       "updated_at": "2026-12-03T10:00:00.000Z"
     }
@@ -102,7 +102,7 @@ Respuesta `200`:
 ### Eliminar un post
 
 ```http
-DELETE /api-posts/post/019b7c1e-...
+DELETE /api-posts/posts/019b7c1e-...
 ```
 
 Respuesta `200`: el post eliminado con la misma estructura anterior. Si el UUID no existe responde `404` con `code: "NOT_FOUND"`.
@@ -130,12 +130,12 @@ Las solicitudes se transforman y validan globalmente. Los campos no declarados e
 ```json
 {
   "code": "VALIDATION_ERROR",
-  "message": ["title: title should not be empty"],
+  "message": ["name: name should not be empty"],
   "details": [
     {
-      "field": "title",
+      "field": "name",
       "rule": "isNotEmpty",
-      "message": "title should not be empty"
+      "message": "name should not be empty"
     }
   ]
 }
@@ -145,7 +145,7 @@ Las solicitudes se transforman y validan globalmente. Los campos no declarados e
 
 ```text
 src/
-├── modules/post/            # controller, service, repository, model, DTOs y mapper
+├── modules/posts/            # controller, service, repository, model, DTOs y mapper
 ├── infrastructure/database/ # PostgreSQL/Sequelize, migraciones y mapper de resultados
 ├── common/                  # excepciones, filtros, pipes y utilidades compartidas
 ├── shared/                  # enums e interfaces transversales
